@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skydive4Real · Dual camera console</title>
+  <link rel="stylesheet" href="/web/style.css">
+  <script type="module" src="/web/app.js"></script>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="lens" viewBox="0 0 24 24"><path d="M8 5 10 3h4l2 2h4q2 0 2 2v11q0 2-2 2H4q-2 0-2-2V7q0-2 2-2Z"/><circle cx="12" cy="12" r="4"/></symbol>
+  <symbol id="reset" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 3 8M3 4v7h7"/></symbol>
+  <symbol id="historyIcon" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v6m0 8v6M2 12h6m8 0h6"/></symbol>
+</svg>
+<header>
+  <div class="row wrap">
+    <div class="brand">
+      <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M3 14a11 11 0 0 1 11-11h8a11 11 0 0 1 11 11v4a11 11 0 0 1-11 11H12l-8 5 1.4-9.1A11 11 0 0 1 3 18Z" fill="currentColor"/><g fill="white"><circle cx="11" cy="16" r="2"/><circle cx="18" cy="16" r="2"/><circle cx="25" cy="16" r="2.35" fill="#ffad54"/></g></svg>
+      <span><b>Skydive</b>4Real</span>
+    </div>
+    <span class="pill" id="mode">Connecting</span>
+    <div class="space"></div>
+    <button id="historyBtn" class="text"><svg><use href="#historyIcon"/></svg>Action log</button>
+    <button id="stop"><i></i>Stop <kbd>Esc</kbd></button>
+  </div>
+</header>
+<main class="wrap">
+  <div class="row mission">
+    <select id="task" aria-label="Task" hidden></select>
+    <h1 id="title">Loading console…</h1>
+    <div class="space"></div>
+    <button class="text" id="shuffle" hidden>New layout</button>
+    <button class="text" id="resetBtn" hidden><svg><use href="#reset"/></svg>Reset scene</button>
+  </div>
+  <div class="views">
+    <section><div class="image"><canvas id="mainView" aria-label="Front camera feed"></canvas></div>
+      <div id="frontGuide" class="guide" hidden></div>
+      <div class="cam"><svg><use href="#lens"/></svg>Front camera<span id="frontName"></span></div>
+      <button id="center" title="Reset front view" aria-label="Reset front view" hidden><svg><use href="#reset"/></svg></button>
+    </section>
+    <section><div class="image"><canvas id="wristView" aria-label="Wrist camera feed"></canvas><div id="reticle" hidden></div></div>
+      <div class="cam"><svg><use href="#lens"/></svg>Wrist camera<span id="wristName"></span></div>
+      <button id="aim" aria-pressed="false" aria-label="Toggle center mark" title="Toggle the image center mark. It does not indicate fingertip position."><svg><use href="#cross"/></svg></button>
+    </section>
+  </div>
+  <div class="telemetry row">
+    <strong id="status" role="status">Loading</strong>
+    <span id="result" aria-live="polite">Waiting for both cameras</span>
+    <div class="space"></div>
+    <div class="measure"><span>TCP · mm</span><b>X</b><output id="x">—</output><b>Y</b><output id="y">—</output><b>Z</b><output id="z">—</output></div>
+    <div class="measure" title="Rotation about the tool Z axis since startup or reset"><span>Relative Rz</span><output id="angle">—</output></div>
+    <div class="measure"><span id="gripCaption">Opening</span><output id="grip">—</output></div>
+  </div>
+  <div class="deck">
+    <section class="move">
+      <div class="row bar">
+        <h2>Translate</h2><small id="coordinates">Base frame</small>
+        <div class="space"></div><span>Step</span><div id="steps" role="group" aria-label="Translation step in millimeters"></div><span>mm</span>
+      </div>
+      <div class="axes" id="axes"></div>
+    </section>
+    <section class="turn">
+      <div class="row bar">
+        <h2>Rotate</h2><div class="space"></div>
+        <div id="turnSteps" role="group" aria-label="Rotation step"></div>
+        <span id="turnReason" hidden></span>
+      </div>
+      <div class="turns">
+        <button disabled data-action="rz-" title="Rotate about the negative tool Z axis"><svg viewBox="0 0 24 24"><path d="M21 10a9 9 0 1 0-2 8M21 3v7h-7"/></svg>Rz −</button>
+        <button disabled data-action="rz+" title="Rotate about the positive tool Z axis"><svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 3v7h7"/></svg>Rz +</button>
+      </div>
+    </section>
+    <section class="gripper">
+      <div class="row bar"><h2>Gripper</h2><small id="handType">Two-finger</small></div>
+      <div class="hands">
+        <button data-action="open"><svg viewBox="0 0 24 24"><path d="M6 4H2v16h4M18 4h4v16h-4M9 9l-3 3 3 3m6-6 3 3-3 3M6 12h12"/></svg>Open</button>
+        <button data-action="close"><svg viewBox="0 0 24 24"><path d="M8 4H4v16h4M16 4h4v16h-4M7 9l3 3-3 3m10-6-3 3 3 3"/></svg>Close</button>
+      </div>
+    </section>
+  </div>
+  <footer class="row"><span id="note"></span><div class="space"></div><span id="counter"></span></footer>
+</main>
+<dialog id="history">
+  <div class="row"><h2>Action log</h2><div class="space"></div><button id="export">Export JSON</button><button id="dismiss">Dismiss</button></div>
+  <p id="saved" role="status"></p>
+  <ol id="events"></ol>
+</dialog>
+</body>
+</html>

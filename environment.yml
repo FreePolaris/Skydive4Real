@@ -1,0 +1,10 @@
+# 可选的 Conda 环境入口。常规部署由 install.sh 在项目内创建 .venv。
+name: skydive4real
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - tk
+  - pip:
+      - -r requirements.lock

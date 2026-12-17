@@ -1,0 +1,70 @@
+# 首次执行 bash install.sh 会复制此模板为 config.yaml。后续只编辑 config.yaml。
+# 资源和日志路径相对项目根目录。不要写入账号或登录凭据。
+version: 1
+robot:
+  driver: ur_rtde
+  model: ur5e
+  ip: null                       # 真机模式填写控制器 IPv4 地址，仿真无需填写
+  urdf: auto                     # 根据型号选择项目内置模型
+  preview_pose: auto             # 仅用于离线预览
+  tcp_offset: [0, 0, 0.129, 0, 0, 0]  # 内置模型示例，真机按控制器核对，单位 m 和 rad
+  tcp_geometry_verified: false
+  workspace_min_m: null          # 附加的 XYZ 边界，可同时配置上下界
+  workspace_max_m: null
+  legacy_lock: null              # 仅与已有控制端共用锁文件时设置
+
+gripper:
+  driver: robotiq_modbus
+  model: "Robotiq 2F-85"
+  ip: null                       # 真机模式填写夹爪 IPv4 地址
+  port: 502
+
+# 两台相机型号不同且唯一时可按型号匹配。也可填写带引号的序列号并设 model: auto。
+cameras:
+  driver: realsense
+  front: {serial: auto, model: "RealSense D455"}
+  wrist: {serial: auto, model: "RealSense D435i"}
+  directions: null               # 可选的本机标定文件，例如 config/directions.json
+
+control:
+  translation_mm: [5, 10]        # 选用已支持的档位。Panda 另有 20 mm
+  rotation_deg: [2, 5, 10]
+  default_mode: sim              # 无参启动仅允许 sim、panda 或 replay
+
+# sim 在本机生成 MuJoCo 场景，panda 为独立固定演示。距离均为米。
+simulation:
+  scene: pick_place              # pick_place / kitchen / sorting / stacking / empty / custom
+  objects: auto                  # 或 [carrot, bowl] 等。只覆盖启动场景，empty 固定为空
+  randomize: false               # true 时按种子生成初始布局，页面还可手动换一组
+  seed: 42
+  table:
+    size: [1.45, 1.15]           # XY 尺寸，桌面与机器人基座的 Z=0 对齐
+  cameras: {front: auto, wrist: auto}  # auto 优先匹配标定，virtual 强制使用默认虚拟视角
+
+web:
+  ports: {sim: 18764, panda: 18765, replay: 18766, observe: 18767, supervised: 18768, direct: 18769}
+
+skydive:
+  enabled: true                  # 安装并启用独立 Freefall 悬浮栏，网页不启动共享
+  timeout_seconds: 86400
+  share_fps: 10                  # 原版悬浮栏采集共享显示器的帧率
+  planner:
+    enabled: false               # 开启后额外消耗 Codex 额度
+    interval_seconds: 15         # 两次评估的最短间隔，范围 5 到 3600 秒
+
+logging:
+  directory: logs
+
+# 可选。回放设置与当前相机分开填写。
+replay:
+  directory: null
+  front: {serial: auto, model: auto}
+  wrist: {serial: auto, model: auto}
+
+# 新硬件接入清单。doctor 会逐项检查驱动可调用接口，厂商差异由 drivers/ 中的适配代码处理。
+# robot 需提供米/弧度的状态、TCP 运动、手爪控制、停止和释放资源。
+# gripper 需提供反馈、激活、开合和关闭。camera 需返回带时间、帧号和序列号的 RGB-D。
+integration:
+  robot: [state, read, move_to, set_hand, stop, close]
+  gripper: [read_state, activate, write, close]
+  camera: [read, close]
