@@ -8,11 +8,9 @@
 
 Skydive4Real puts two camera views and a set of motion controls in a local browser. You can move a UR5e yourself, or let Skydive use the same buttons through [Freefall](https://github.com/colonelpanic8/freefall), an unofficial Linux desktop client. Try the whole pick-and-place sequence in MuJoCo before connecting hardware.
 
-![Two simulated camera views of a UR5e picking up a cube and placing it in a tray](docs/assets/ur5e-sim.gif)
+<img src="docs/assets/ur5e-real.gif" width="100%" alt="Front and wrist views of a UR5e placing a radish in a white tray">
 
-*UR5e simulation. A browser script clicks the controls in 10 mm steps. The clip shows completed steps at an accelerated pace. No live robot or online agent was involved.*
-
-<!-- Add a hardware demonstration here once footage is cleared for publication. -->
+The front camera (left) and wrist camera (right) show a **real UR5e** picking up a radish and placing it in the white tray. The footage plays at **4× speed**.
 
 ## Try it in simulation
 
@@ -28,6 +26,10 @@ bash start.sh sim
 Open [127.0.0.1:18764](http://127.0.0.1:18764) on the same computer. Wait for **Ready**. Choose a step size, jog along X, Y or Z, or select **Rotate** to turn the gripper around the tool Z axis. **Reset scene** restores the layout. Press Ctrl+C in the terminal to exit.
 
 The installer downloads pinned dependencies from PyPI and GitHub, creates `.venv/`, copies [the template](config.example.yaml) to `config.yaml` on first use and runs local checks. It preserves existing station settings. Set `PYTHON=/path/to/python3.11` if needed. After installation the simulations run offline without an account. To skip the optional Freefall download, copy the template to `config.yaml` before installation and set `skydive.enabled` to `false`.
+
+![Two simulated camera views of a UR5e picking up a cube and placing it in a tray](docs/assets/ur5e-sim.gif)
+
+*UR5e simulation. A browser script clicks the controls in 10 mm steps. The clip shows completed steps at an accelerated pace. No live robot or online agent was involved.*
 
 ## How control works
 

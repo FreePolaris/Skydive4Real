@@ -11,7 +11,7 @@ archive=$(mktemp "$TMPDIR/Skydive4Real.XXXXXXXX")
 trap 'rm -f "$archive"' EXIT
 tar -czf "$archive" --owner=0 --group=0 --numeric-owner --transform='s,^,Skydive4Real/,' \
     --exclude='__pycache__' --exclude='*.pyc' --exclude='.pytest_cache' \
-    VERSION README.md README_CN.md THIRD_PARTY.md docs/assets/ur5e-sim.gif \
+    VERSION README.md README_CN.md THIRD_PARTY.md docs/assets/ur5e-real.gif docs/assets/ur5e-sim.gif \
     .gitignore config.example.yaml environment.yml requirements{.txt,-dev.txt,.lock} \
     {install,start,doctor,check,demo,run,freefall}.sh server.py \
     core drivers models simulation scripts web tests

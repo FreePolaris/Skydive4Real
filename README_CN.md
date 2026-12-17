@@ -8,11 +8,9 @@
 
 在 Linux 浏览器中通过前视和腕部两个视角操控 UR5e。可以手动点击操作台，也可以通过 Freefall 让 Skydive 操作同一组按钮。默认启动 UR5e 工作站仿真，另有独立的 Panda 演示。两者安装后均可离线使用。
 
-![UR5e 仿真中夹爪抓起方块并放入托盘](docs/assets/ur5e-sim.gif)
+<img src="docs/assets/ur5e-real.gif" width="100%" alt="UR5e 真机将萝卜放入白色托盘的前视和腕部画面">
 
-*这段 MuJoCo 仿真由浏览器脚本逐次点击按钮完成，每次平移 10 mm。动图加速展示每步完成后的画面，未连接真机或在线智能体。*
-
-<!-- 现场视频确认可发布后，在此加入真机演示。 -->
+**UR5e 真机**夹起萝卜，移到白色托盘上方后松开夹爪。左侧为前视画面，右侧为腕部画面，均为 **4 倍速**回放。
 
 ## 首次部署
 
@@ -44,6 +42,10 @@ bash start.sh sim
 日常运行无需 Node.js、npm、Playwright 或 Rust 工具链。默认安装只提取 Freefall 0.4.2 的主程序、WebRTC 进程、Wayland 助手和许可证，校验后清理本次下载的临时压缩包。已有源码、缓存和登录态会保留。若工作站长期离线，可在安装前复制 `config.example.yaml` 为 `config.yaml` 并设 `skydive.enabled: false`，这样会跳过 Freefall 安装。以后改回 `true` 时重跑 `bash install.sh`。
 
 看到终端打印网址后，在这台电脑打开 [UR5e 仿真操作台](http://127.0.0.1:18764)。确认页眉为 **UR5e simulation**，等待 **Ready**。试着选择位移步长、移动夹爪、切换到 **Rotate** 旋转，或点击 **Reset scene** 回到初始状态。按 Ctrl+C 退出前台服务。
+
+![UR5e 仿真中夹爪抓起方块并放入托盘](docs/assets/ur5e-sim.gif)
+
+*这段 MuJoCo 仿真由浏览器脚本逐次点击按钮完成，每次平移 10 mm。动图加速展示每步完成后的画面，未连接真机或在线智能体。*
 
 ## 控制流程
 
